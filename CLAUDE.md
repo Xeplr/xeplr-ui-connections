@@ -15,7 +15,7 @@ Dev: `dev/server.js` — `startDev({ port, database, key, before })`: Vite + the
 
 ## To change X, edit Y
 - A type's fields or words → `@xeplr/connections` `lib/types/<type>.js` (not here)
-- How a field kind is drawn → `designs/ConnectionsScreen.jsx` → `Field`
+- How a field kind is drawn → `designs/ConnectionFields.jsx` → `Field`
 - What is sent → `connectionForm.js` → `bodyOf`
 - What a design must have → `validateDesign.js` (+ the id in the default design)
 
@@ -27,4 +27,4 @@ Dev: `dev/server.js` — `startDev({ port, database, key, before })`: Vite + the
 - `fetch` is the app's `authFetch` (parsed JSON; throws with `.status`).
 
 ## Test
-`npm test` — `test/model.test.js` (real routes through `startDev`, a throwaway Postgres DB). `npm run test:browser` — `test/page.check.js`, Playwright over the real routes + local Google stand-in (28 checks; `SHOTS=dir` for screenshots).
+`npm test` — `test/model.test.js` (real routes through `startDev`, a throwaway Postgres DB). `npm run test:browser` — `test/page.check.js`, Playwright over the real routes + local Google stand-in (31 checks incl. an embedded host form at `/embedded`; `SHOTS=dir` for screenshots).
