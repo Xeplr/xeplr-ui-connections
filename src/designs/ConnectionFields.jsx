@@ -47,7 +47,8 @@ function Field({ c, f }) {
   }
   return (
     <div className="xeplr-connections-field">
-      <label htmlFor={id}>{f.label}{f.required && !kept ? null : <span className="xeplr-connections-muted"> (optional)</span>}</label>
+      {/* Optional: not required, or a saved secret that may stay empty. A choice always has a value: never. */}
+      <label htmlFor={id}>{f.label}{(!f.required || kept) && f.kind !== 'select' ? <span className="xeplr-connections-muted"> (optional)</span> : null}</label>
       {input}
       {err ? <span className="xeplr-connections-bad xeplr-connections-small" role="alert">{err}</span> : f.help ? <span className="xeplr-connections-small">{f.help}</span> : null}
     </div>
