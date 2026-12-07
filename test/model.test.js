@@ -5,7 +5,7 @@ import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import crypto from 'node:crypto'
 import { createRequire } from 'node:module'
-import { blankForm, editForm, shownFields, formProblems, bodyOf, isSecret, keptText, statusOf, createConnectionsApi } from '../src/model.js'
+import { blankForm, editForm, shownFields, formProblems, bodyOf, loginOf, isSecret, keptText, statusOf, createConnectionsApi } from '../src/model.js'
 
 const require = createRequire(import.meta.url)
 const DB = 'xeplr_ui_connections_test_' + process.pid
@@ -83,6 +83,14 @@ test('add, list, edit (no secret back), save keeping the secret, test, remove â€
   await api.remove(added.id)
   assert.deepEqual(await api.list(), [])
   await assert.rejects(api.get(added.id), (err) => err.status === 404)
+})
+
+test('loginOf builds the login as the server does â€” a host that saves the login itself', async (t) => {
+  if (skip) return t.skip(skip)
+  const sheets = (await api.types()).find((x) => x.name === 'google_sheets')
+  const out = loginOf(sheets, { ...blankForm(sheets), values: { key: '{"type":"service_account"}', testSheet: 'https://docs.google.com/spreadsheets/d/x' } })
+  assert.deepEqual(out, { login: { key: '{"type":"service_account"}', testSheet: 'https://docs.google.com/spreadsheets/d/x' }, columns: {} })
+  assert.throws(() => loginOf(sheets, blankForm(sheets)), /Key file is needed/)
 })
 
 test('words for a field and a status', () => {

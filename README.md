@@ -61,6 +61,22 @@ what is missing instead of a half-working form:
   - Try it (`#xeplr-connections-try`);
   - secrets in password or file inputs.
 
+## Or only the fields, in your own form
+
+A form of your own, such as BI's Add connection, can draw one type's
+fields (Google Sheets, Shopify…) the way the page does:
+
+```jsx
+const f = useConnectionFields({ type })        // one entry of api.types()
+<form onSubmit={(e) => { e.preventDefault(); if (f.check()) save(f.login().login) }}>
+  <ConnectionFields f={f} />
+</form>
+```
+
+`f.login()` builds the login with the server's own engine. The fields use
+plain label, input and help markup, and outside the page your form's own
+styles apply.
+
 ## Or only the model (no React)
 
 ```js

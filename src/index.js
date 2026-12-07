@@ -4,10 +4,12 @@
 
 // Model (also alone: '@xeplr/ui-connections/model')
 export * from './model.js'
-// Controller
+// Controllers
 export { useConnections } from './useConnections.js'
-// Design and its rules
+export { useConnectionFields } from './useConnectionFields.js'
+// Designs and their rules
 export { ConnectionsScreen } from './designs/ConnectionsScreen.jsx'
+export { ConnectionFields } from './designs/ConnectionFields.jsx'
 export { CONNECTIONS_RULES } from './validateDesign.js'
 // Page
 export { ConnectionsPage } from './pages.jsx'

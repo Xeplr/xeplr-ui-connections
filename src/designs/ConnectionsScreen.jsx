@@ -6,7 +6,8 @@
 // it works); "Add a connection" asks WHAT first — Google Sheets, Shopify, a
 // database — then shows only that type's fields, in its own words.
 // Secrets are typed, never shown.
-import { isSecret, keptText, statusOf } from '../connectionForm.js'
+import { statusOf } from '../connectionForm.js'
+import { ConnectionFields } from './ConnectionFields.jsx'
 import './connections.css'
 
 export function ConnectionsScreen({ c, title = 'Connections' }) {
@@ -98,48 +99,6 @@ function Picker({ c }) {
   )
 }
 
-function Field({ c, f }) {
-  const err = c.errors[f.name]
-  const value = c.form.values[f.name] === undefined ? '' : c.form.values[f.name]
-  const kept = isSecret(f) && c.form.secretsSet.includes(f.name) && value === ''
-  const id = 'xeplr-connections-field-' + f.name.replace(/\W/g, '-')
-  let input
-  if (f.kind === 'select') {
-    input = (
-      <select id={id} name={f.name} value={value} onChange={(e) => c.set(f.name, e.target.value)}>
-        {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-      </select>
-    )
-  } else if (f.kind === 'file') {
-    // The box names the chosen file itself; below it only what is saved.
-    const chosen = c.form.fileNames[f.name]
-    input = (
-      <div className="xeplr-connections-file">
-        <input id={id} name={f.name} type="file" accept={f.accept} aria-invalid={Boolean(err)} data-xeplr-chosen={chosen || ''} onChange={(e) => c.setFile(f.name, e.target.files && e.target.files[0])} />
-        {kept && !chosen ? <span className="xeplr-connections-muted">{keptText(f)}</span> : null}
-      </div>
-    )
-  } else if (f.kind === 'json' || f.kind === 'textarea') {
-    input = <textarea id={id} name={f.name} rows={3} value={value} placeholder={f.placeholder} spellCheck={false} aria-invalid={Boolean(err)} onChange={(e) => c.set(f.name, e.target.value)} />
-  } else {
-    const secret = f.kind === 'secret'
-    input = (
-      <input
-        id={id} name={f.name} type={secret ? 'password' : 'text'} inputMode={f.kind === 'number' ? 'numeric' : undefined}
-        value={value} placeholder={kept ? keptText(f) : f.placeholder} autoComplete={secret ? 'new-password' : 'off'} spellCheck={false}
-        aria-invalid={Boolean(err)} onChange={(e) => c.set(f.name, e.target.value)}
-      />
-    )
-  }
-  return (
-    <div className="xeplr-connections-field">
-      <label htmlFor={id}>{f.label}{f.required && !kept ? null : <span className="xeplr-connections-muted"> (optional)</span>}</label>
-      {input}
-      {err ? <span className="xeplr-connections-bad xeplr-connections-small" role="alert">{err}</span> : f.help ? <span className="xeplr-connections-small">{f.help}</span> : null}
-    </div>
-  )
-}
-
 function Form({ c }) {
   const editing = Boolean(c.form.id)
   const title = editing ? 'Edit ' + c.form.label : 'Add ' + c.type.label
@@ -153,7 +112,7 @@ function Form({ c }) {
           <input id="xeplr-connections-label" name="label" value={c.form.label} placeholder={'e.g. ' + (c.type.name === 'google_sheets' ? 'Sales sheets' : c.type.label)} autoComplete="off" aria-invalid={Boolean(c.errors.label)} onChange={(e) => c.setLabel(e.target.value)} />
           {c.errors.label ? <span className="xeplr-connections-bad xeplr-connections-small" role="alert">{c.errors.label}</span> : null}
         </div>
-        {c.fields.map((f) => <Field key={f.name} c={c} f={f} />)}
+        <ConnectionFields f={c} />
         {c.errors.form ? <p className="xeplr-connections-bad" role="alert">{c.errors.form}</p> : null}
         {c.tried ? <p id="xeplr-connections-tried" className={c.tried.ok ? 'xeplr-connections-good' : 'xeplr-connections-bad'} role="status">{c.tried.message}</p> : null}
         <div className="xeplr-connections-row">
