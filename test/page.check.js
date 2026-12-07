@@ -124,6 +124,7 @@ try {
   await page.locator('[data-xeplr-type="shopify"]').click()
   const tokenOnly = await page.getByLabel('Sign in with').selectOption('token').then(() => page.locator('#xeplr-connections-form input[name]').evaluateAll((els) => els.map((e) => e.name)))
   check('a choice shows only its own boxes (Shopify by token)', tokenOnly.join() === 'label,shop,accessToken', tokenOnly.join())
+  check('a choice never says "(optional)": it always has a value', (await page.locator('#xeplr-connections-form label', { hasText: 'Sign in with' }).textContent()) === 'Sign in with')
   const widths = await page.locator('#xeplr-connections-form input[name], #xeplr-connections-form select').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)))
   check('every box in the form is the same width', new Set(widths).size === 1, widths.join())
   check('no button label wraps', await page.evaluate(() => [...document.querySelectorAll('.xeplr-connections button')].every((b) => b.scrollHeight <= b.clientHeight + 2 || getComputedStyle(b).whiteSpace !== 'nowrap')))
