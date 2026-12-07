@@ -1,6 +1,6 @@
 {
   "name": "@xeplr/ui-connections",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The Connections page of a xeplr app: add Google Sheets, Shopify, databases, APIs and S3 by what they are — each type's own fields, Try it before saving, secrets never shown. Over @xeplr/connections",
   "type": "module",
   "main": "src/index.js",
