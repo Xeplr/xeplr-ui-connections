@@ -1,0 +1,59 @@
+{
+  "name": "@xeplr/ui-connections",
+  "version": "0.0.0",
+  "description": "The Connections page of a xeplr app: add Google Sheets, Shopify, databases, APIs and S3 by what they are — each type's own fields, Try it before saving, secrets never shown. Over @xeplr/connections",
+  "type": "module",
+  "main": "src/index.js",
+  "files": [
+    "src/"
+  ],
+  "keywords": [
+    "connections",
+    "google-sheets",
+    "shopify",
+    "react",
+    "hooks",
+    "xeplr"
+  ],
+  "author": "xeplr",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Xeplr/xeplr-ui-connections"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/page.check.js",
+    "dev": "node dev/server.js"
+  },
+  "dependencies": {
+    "@xeplr/connections": "^0.2.0"
+  },
+  "peerDependencies": {
+    "@xeplr/ui-utils": "^1.2.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-router-dom": "^6.0.0 || ^7.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.2.0",
+    "@xeplr/actions": "^2.7.1",
+    "@xeplr/db": "^1.2.0",
+    "@xeplr/ui-utils": "^1.2.0",
+    "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1",
+    "playwright": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "vite": "^7.3.8"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./model": "./src/model.js",
+    "./package.json": "./package.json"
+  }
+}
