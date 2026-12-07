@@ -45,6 +45,15 @@ export function bodyOf(type, form) {
   return body
 }
 
+/**
+ * The login the fields make, as the server would build it (the same engine):
+ * { login, columns }. For a host that saves the login itself (BI sends
+ * `connection`), rather than the values. Throws the first problem.
+ */
+export function loginOf(type, form) {
+  return engine.build(type.fields, form.values)
+}
+
 /** Is the field a secret the form must never show (a password box, a key file)? */
 export function isSecret(field) {
   return field.kind === 'secret' || field.kind === 'file'
