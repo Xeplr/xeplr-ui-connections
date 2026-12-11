@@ -59,6 +59,9 @@
 .xeplr-connections .xeplr-connections-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px; z-index: 1000; overflow: auto; }
 .xeplr-connections .xeplr-connections-window { background: var(--xc-card); color: var(--xc-text); border: 1px solid var(--xc-line); border-radius: 10px; padding: 20px 22px; width: min(640px, 100%); }
 .xeplr-connections .xeplr-connections-window h2 { margin: 0 0 8px; font-size: 18px; }
+/* One form drawn in a host's popup (NewConnectionPage): the popup is the window. */
+.xeplr-connections.xeplr-connections-inline { background: transparent; padding: 0; min-height: 0; }
+.xeplr-connections.xeplr-connections-inline h2 { margin: 0 0 8px; font-size: 18px; }
 
 .xeplr-connections .xeplr-connections-types { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 12px 0 16px; }
 .xeplr-connections .xeplr-connections-typecard { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; white-space: normal; padding: 12px; background: var(--xc-bg); }

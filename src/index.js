@@ -7,9 +7,11 @@ export * from './model.js'
 // Controllers
 export { useConnections } from './useConnections.js'
 export { useConnectionFields } from './useConnectionFields.js'
+export { useConnectionForm } from './useConnectionForm.js'
+export { useNewConnection } from './useNewConnection.js'
 // Designs and their rules
-export { ConnectionsScreen } from './designs/ConnectionsScreen.jsx'
+export { ConnectionsScreen, ConnectionForm, NewConnectionScreen } from './designs/ConnectionsScreen.jsx'
 export { ConnectionFields } from './designs/ConnectionFields.jsx'
-export { CONNECTIONS_RULES } from './validateDesign.js'
+export { CONNECTIONS_RULES, CONNECTION_FORM_RULES } from './validateDesign.js'
 // Page
-export { ConnectionsPage } from './pages.jsx'
+export { ConnectionsPage, NewConnectionPage } from './pages.jsx'

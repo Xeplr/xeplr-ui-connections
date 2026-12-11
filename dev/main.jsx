@@ -3,7 +3,7 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { ConnectionsPage, createConnectionsApi, useConnectionFields, ConnectionFields } from '../src/index.js'
+import { ConnectionsPage, NewConnectionPage, createConnectionsApi, useConnectionFields, ConnectionFields } from '../src/index.js'
 
 // What @xeplr/ui-account's authFetch does, minus the sign-in: JSON in and out,
 // a refusal thrown with its status.
@@ -33,10 +33,23 @@ function Embedded() {
   )
 }
 
+// /new: ONE connection added from a host's own form (a "＋ New" beside its
+// box): one type, a choice made already, the saved one handed back.
+function AddFromHost() {
+  const [saved, setSaved] = useState(null)
+  const [cancelled, setCancelled] = useState(false)
+  if (saved) return <p id="added">{saved.label + ' ' + (saved.id ? 'has an id' : 'no id')}</p>
+  if (cancelled) return <p id="cancelled">cancelled</p>
+  return <NewConnectionPage api={api} type="shopify" values={{ signIn: 'token' }} onSaved={setSaved} onCancel={() => setCancelled(true)} />
+}
+
+const PAGES = { '/embedded': Embedded, '/new': AddFromHost }
+const Page = PAGES[window.location.pathname] || (() => <ConnectionsPage api={api} />)
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-      {window.location.pathname === '/embedded' ? <Embedded /> : <ConnectionsPage api={api} />}
+      <Page />
     </BrowserRouter>
   </StrictMode>
 )

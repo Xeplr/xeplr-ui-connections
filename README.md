@@ -77,6 +77,31 @@ const f = useConnectionFields({ type })        // one entry of api.types()
 plain label, input and help markup, and outside the page your form's own
 styles apply.
 
+## Or add one from your own form — `NewConnectionPage`
+
+When a form needs a connection that does not exist yet ("＋ New webhook" in
+a dropdown), open the Add form right there, without leaving the form:
+
+```jsx
+import { NewConnectionPage } from '@xeplr/ui-connections'
+
+<NewConnectionPage
+  api={api}
+  type="slack"                       // the type to add; required
+  values={{ postsWith: 'webhook' }}  // optional: fields filled in already
+  onSaved={(saved) => pick(saved)}   // the saved connection (label, id…)
+  onCancel={close}
+/>
+```
+
+It is the same form as the page's, with Try it and the same checks, drawn
+without a window or the URL. Put it in your own popup. A design you pass
+with `design` gets `{ c }` and must contain what `CONNECTION_FORM_RULES`
+lists (the form, its fields, Save and Try it). The controller is
+`useNewConnection({ api, type, values, onSaved, onCancel })`; the form
+state alone, with no URL, is `useConnectionForm({ api, onSaved })`, which
+`useConnections` is built on.
+
 ## Or only the model (no React)
 
 ```js
@@ -107,6 +132,8 @@ so a real key file works.
   - no secret comes back;
   - Remove asks first;
   - fields are the same width;
-  - nothing logs an error.
+  - nothing logs an error;
+  - `NewConnectionPage` from a host's form (`/new` on the dev page) saves
+    for real and hands the saved connection back.
 
   `SHOTS=<folder>` also saves screenshots.
