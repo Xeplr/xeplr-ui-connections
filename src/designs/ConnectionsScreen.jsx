@@ -100,11 +100,26 @@ function Picker({ c }) {
 }
 
 function Form({ c }) {
-  const editing = Boolean(c.form.id)
-  const title = editing ? 'Edit ' + c.form.label : 'Add ' + c.type.label
   return (
-    <Window c={c} label={title}>
-      <h2>{title}</h2>
+    <Window c={c} label={formTitle(c)}>
+      <ConnectionForm c={c} />
+    </Window>
+  )
+}
+
+function formTitle(c) {
+  return c.form.id ? 'Edit ' + c.form.label : 'Add ' + c.type.label
+}
+
+/**
+ * The add / edit form alone, no window around it: the page puts it in its
+ * window, a host's popup (NewConnectionPage) draws it where it is.
+ */
+export function ConnectionForm({ c }) {
+  const editing = Boolean(c.form.id)
+  return (
+    <>
+      <h2>{formTitle(c)}</h2>
       {!editing && c.type.description ? <p className="xeplr-connections-muted">{c.type.description}</p> : null}
       <form id="xeplr-connections-form" onSubmit={c.save} noValidate>
         <div className="xeplr-connections-field">
@@ -123,6 +138,17 @@ function Form({ c }) {
           </span>
         </div>
       </form>
-    </Window>
+    </>
+  )
+}
+
+/** One new connection, drawn where the host puts it (in its popup): { c } from useNewConnection. */
+export function NewConnectionScreen({ c }) {
+  return (
+    <div className="xeplr-connections xeplr-connections-inline">
+      {c.error ? <p className="xeplr-connections-bad" role="alert">{c.error}</p> : null}
+      {c.loading ? <p className="xeplr-connections-muted">Reading…</p> : null}
+      {c.form && c.type ? <ConnectionForm c={c} /> : null}
+    </div>
   )
 }
