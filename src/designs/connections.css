@@ -1,14 +1,14 @@
-/* The Connections page. Dark by default; an app changes the --xc-* variables. */
+/* The Connections page. Follows the --xeplr-* theme (ui-account) when one is above it, dark otherwise; an app may still set the --xc-* variables. */
 .xeplr-connections {
-  --xc-bg: #0f1115;
-  --xc-card: #171a21;
-  --xc-line: #2a2f3a;
-  --xc-text: #e6e8ee;
-  --xc-muted: #9aa3b2;
-  --xc-accent: #4f8cff;
-  --xc-good: #3fb97a;
-  --xc-bad: #ef5d5d;
-  --xc-input: #10131a;
+  --xc-bg: var(--xeplr-bg-primary, #0f1115);
+  --xc-card: var(--xeplr-bg-secondary, #171a21);
+  --xc-line: var(--xeplr-border-primary, #2a2f3a);
+  --xc-text: var(--xeplr-text-primary, #e6e8ee);
+  --xc-muted: var(--xeplr-text-secondary, #9aa3b2);
+  --xc-accent: var(--xeplr-accent, #4f8cff);
+  --xc-good: var(--xeplr-success, #3fb97a);
+  --xc-bad: var(--xeplr-danger, #ef5d5d);
+  --xc-input: var(--xeplr-input-bg, #10131a);
   background: var(--xc-bg);
   color: var(--xc-text);
   font: 14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -24,7 +24,7 @@
 .xeplr-connections button:hover:not(:disabled) { border-color: var(--xc-accent); }
 .xeplr-connections button:disabled { opacity: 0.55; cursor: default; }
 .xeplr-connections button.is-danger { color: var(--xc-bad); }
-.xeplr-connections .xeplr-connections-primary { background: var(--xc-accent); border-color: var(--xc-accent); color: #fff; }
+.xeplr-connections .xeplr-connections-primary { background: var(--xc-accent); border-color: var(--xc-accent); color: var(--xeplr-accent-text, #fff); }
 .xeplr-connections .xeplr-connections-link { background: none; border: none; padding: 0 4px; color: var(--xc-accent); }
 
 .xeplr-connections .xeplr-connections-top { display: flex; align-items: center; gap: 12px; }
