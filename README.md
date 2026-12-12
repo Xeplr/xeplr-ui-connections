@@ -15,7 +15,7 @@ The Connections page of a xeplr app, over
 - **What is open lives in the URL** (`?connection=new:google_sheets`,
   `?connection=<id>`), so a refresh lands on the same form and Back closes
   it.
-- **Dark by default.** Restyle it with the `--xc-*` variables.
+- **Follows the app's theme.** Its colours come from `@xeplr/ui-account`'s `--xeplr-*` theme (whichever one the person picked in the settings menu); without one it is dark. An app can still restyle it with the `--xc-*` variables.
 
 ```
 npm install @xeplr/ui-connections
